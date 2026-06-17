@@ -155,6 +155,12 @@
   @keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
   .hero-rise { animation: rise 1s var(--ease-soft) both; }
 
+  @keyframes sparkle-twinkle {
+    0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+    40%, 60% { opacity: 1; transform: scale(1) rotate(180deg); }
+  }
+  .sparkle-icon { animation: sparkle-twinkle 2s ease-in-out infinite; transform-origin: center; }
+
   .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.9s var(--ease-soft), transform 0.9s var(--ease-soft); }
   .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
@@ -252,9 +258,40 @@
     </p>
 
     <a href="https://inline.app/booking/melangebar/-OacJJzoPVdeHEqP2xyU" target="_blank" rel="noopener"
-       class="hero-rise btn-fill mt-10 inline-flex items-center justify-center rounded-full bg-cream px-9 py-3.5 font-sans text-sm tracked uppercase text-maroon shadow-floating hover:bg-gold"
-       style="animation-delay:.42s">
-      訂位 Reserve a Table
+       id="hero-reserve"
+       class="hero-rise group relative mt-10 inline-block rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+       style="animation-delay:.42s; padding:3px; background:linear-gradient(135deg,rgba(212,172,100,0.7) 0%,rgba(236,224,208,0.4) 50%,rgba(212,172,100,0.7) 100%); transition:transform 0.45s var(--ease-spring), box-shadow 0.45s var(--ease-soft);"
+       onmouseenter="this.style.transform='translateY(-2px) scale(1.05)'"
+       onmouseleave="this.style.transform=''">
+
+      <!-- inner gradient pill -->
+      <span class="relative flex items-center justify-center gap-2.5 rounded-full px-9 py-3.5"
+            style="background:linear-gradient(135deg,#F2EAD8 0%,#D4AC64 50%,#E0C07A 100%);">
+
+        <!-- main sparkle icon -->
+        <svg class="sparkle-icon relative z-10 shrink-0 -translate-y-px" style="width:20px;height:20px;fill:#400410;animation-delay:0s" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+        </svg>
+        <!-- small sparkle — bottom-left -->
+        <svg class="sparkle-icon absolute z-20" style="width:8px;height:8px;fill:#584038;bottom:9px;left:14px;animation-delay:1s" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+        </svg>
+        <!-- small sparkle — top-left -->
+        <svg class="sparkle-icon absolute z-20" style="width:4px;height:4px;fill:#584038;top:9px;left:20px;animation-delay:1.5s;animation-duration:2.5s" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+        </svg>
+        <!-- small sparkle — mid-left -->
+        <svg class="sparkle-icon absolute z-20" style="width:6px;height:6px;fill:#806054;top:11px;left:12px;animation-delay:0.5s;animation-duration:2.5s" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+        </svg>
+
+        <span class="relative z-10 font-sans text-sm uppercase" style="color:#400410;letter-spacing:0.18em">訂位 Reserve a Table</span>
+      </span>
+
+      <!-- particle canvas — sized & activated via JS -->
+      <canvas id="hero-particles" aria-hidden="true"
+              class="pointer-events-none absolute z-0"
+              style="opacity:0;transition:opacity 0.3s ease;"></canvas>
     </a>
   </div>
 
@@ -520,14 +557,14 @@
   <button id="lightbox-close" aria-label="關閉" class="absolute top-4 right-4 sm:top-6 sm:right-6 text-cream/70 hover:text-cream btn-fill z-10">
     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 5l14 14M19 5L5 19" stroke-linecap="round"/></svg>
   </button>
-  <button id="lightbox-prev" aria-label="上一頁" class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 text-cream/60 hover:text-cream btn-fill z-10 hidden">
-    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <button id="lightbox-prev" aria-label="上一頁" class="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 z-10 hidden h-14 w-14 rounded-full flex items-center justify-center btn-fill" style="background:rgba(30,6,10,0.75);backdrop-filter:blur(6px);color:#ECE0D0;box-shadow:0 2px 12px rgba(0,0,0,0.4)">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
-  <button id="lightbox-next" aria-label="下一頁" class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 text-cream/60 hover:text-cream btn-fill z-10 hidden">
-    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <button id="lightbox-next" aria-label="下一頁" class="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 z-10 hidden h-14 w-14 rounded-full flex items-center justify-center btn-fill" style="background:rgba(30,6,10,0.75);backdrop-filter:blur(6px);color:#ECE0D0;box-shadow:0 2px 12px rgba(0,0,0,0.4)">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
   <img id="lightbox-img" src="" alt="" class="max-h-full max-w-full object-contain rounded-sm shadow-floating" />
-  <div id="lightbox-counter" class="absolute bottom-4 left-1/2 -translate-x-1/2 font-sans text-xs tracked text-cream/50 hidden"></div>
+  <div id="lightbox-counter" class="absolute bottom-4 left-1/2 -translate-x-1/2 font-sans text-sm tracked text-cream/70 bg-maroon/50 px-4 py-1.5 rounded-full hidden" style="backdrop-filter:blur(4px)"></div>
 </div>
 
 <script>
@@ -618,6 +655,145 @@
     if (e.key === 'ArrowLeft' && galleryIdx > 0) { galleryIdx--; updateLightboxImage(); }
     if (e.key === 'ArrowRight' && galleryIdx < gallery.length - 1) { galleryIdx++; updateLightboxImage(); }
   });
+
+  // ── Hero sparkle button — canvas particle system ──────────────────────────
+  (function () {
+    const btn    = document.getElementById('hero-reserve');
+    const canvas = document.getElementById('hero-particles');
+    if (!btn || !canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    const COLORS = ['#D4AC64','#ECE0D0','#FFFFFF','#FFF8F0','#E8CC8C','#C8A058','#F4E8E4'];
+
+    let particles  = [];
+    let raf        = null;
+    let isHovering = false;
+    let emitTimer  = 0;
+    let lastTime   = 0;
+
+    const PAD = 16; // matches original -inset-4 (16 px each side)
+
+    function resizeCanvas() {
+      canvas.width        = btn.offsetWidth  + PAD * 2;
+      canvas.height       = btn.offsetHeight + PAD * 2;
+      canvas.style.width  = canvas.width  + 'px';
+      canvas.style.height = canvas.height + 'px';
+      canvas.style.top    = -PAD + 'px';
+      canvas.style.left   = -PAD + 'px';
+    }
+
+    function makeParticle(preAge) {
+      // Spawn at a random position spread across the full button surface
+      const x = PAD + Math.random() * (canvas.width  - PAD * 2);
+      const y = PAD + Math.random() * (canvas.height - PAD * 2);
+      const ang = Math.random() * Math.PI * 2;   // fully random direction
+      const spd = 15 + Math.random() * 35;        // 15–50 px/s
+      const maxLife = 0.9 + Math.random() * 0.8; // 0.9–1.7 s
+      return {
+        x, y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        size: 1.5 + Math.random() * 2.5,
+        color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        rot: Math.random() * 360,
+        rotSpd: (Math.random() - 0.5) * 300,
+        life: preAge ? Math.random() * maxLife * 0.6 : 0,  // pre-age for initial burst
+        maxLife,
+        isStar: Math.random() > 0.3,
+      };
+    }
+
+    function drawStar4(x, y, r, rot, color, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle   = color;
+      ctx.translate(x, y);
+      ctx.rotate(rot * Math.PI / 180);
+      ctx.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const a  = (i * Math.PI) / 4 - Math.PI / 2;
+        const cr = i % 2 === 0 ? r : r * 0.38;
+        i === 0 ? ctx.moveTo(Math.cos(a)*cr, Math.sin(a)*cr)
+                : ctx.lineTo(Math.cos(a)*cr, Math.sin(a)*cr);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function tick(now) {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (isHovering) {
+        emitTimer += dt;
+        if (emitTimer > 0.4) {             // 6 particles every 0.4 s for steady coverage
+          for (let i = 0; i < 6; i++) particles.push(makeParticle(false));
+          emitTimer = 0;
+        }
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.life += dt;
+        if (p.life >= p.maxLife) { particles.splice(i, 1); continue; }
+        const t     = p.life / p.maxLife;
+        const alpha = Math.pow(1 - t, 0.7);
+
+        // gentle drag — particles travel far before slowing (0.99^60 ≈ 0.55/s)
+        const drag = Math.pow(0.99, dt * 60);
+        p.vx *= drag;
+        p.vy *= drag;
+
+        p.x  += p.vx  * dt;
+        p.y  += p.vy  * dt;
+        p.rot += p.rotSpd * dt;
+
+        if (p.isStar) {
+          drawStar4(p.x, p.y, p.size, p.rot, p.color, alpha);
+        } else {
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle   = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size * 0.55, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      if (particles.length > 0 || isHovering) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        raf = null;
+      }
+    }
+
+    function startLoop() {
+      if (!raf) {
+        lastTime = performance.now();
+        raf = requestAnimationFrame(tick);
+      }
+    }
+
+    btn.addEventListener('mouseenter', () => {
+      isHovering = true;
+      resizeCanvas();
+      canvas.style.opacity = '1';
+      // initial burst — pre-aged so they're already scattered, not all fresh
+      for (let i = 0; i < 25; i++) particles.push(makeParticle(true));
+      emitTimer = 0;
+      startLoop();
+    });
+
+    btn.addEventListener('mouseleave', () => {
+      isHovering = false;
+      canvas.style.opacity = '0';
+    });
+
+    window.addEventListener('resize', () => { if (isHovering) resizeCanvas(); });
+  })();
 </script>
 
 </body>
