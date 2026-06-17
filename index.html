@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mélange Bar à Vin — 台北・北平東路</title>
+<meta name="description" content="Mélange Bar à Vin，台北中正區北平東路的法式酒吧餐廳。午晚餐、無酒精飲品與季節酒單，亦提供包場服務。" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23400410'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23ECE0D0' stroke-width='1.3'/%3E%3Ctext x='16' y='21' font-family='Georgia,serif' font-size='14' fill='%23ECE0D0' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playball&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          maroon: '#400410',
+          cream: '#ECE0D0',
+          blush: '#F4E8E4',
+          brown: '#806054',
+          gold: '#D4AC64',
+          bronze: '#584038',
+        },
+        fontFamily: {
+          display: ['Playball', 'cursive'],
+          serif: ['Cormorant Garamond', 'serif'],
+          zhserif: ['Noto Serif TC', 'serif'],
+          sans: ['Montserrat', 'sans-serif'],
+          zhsans: ['Noto Sans TC', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+
+<style>
+  :root {
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background-color: #F4E8E4;
+  }
+
+  .tracked { letter-spacing: 0.18em; }
+  .tracked-sm { letter-spacing: 0.1em; }
+
+  /* layered, color-tinted shadows */
+  .shadow-surface { box-shadow: 0 1px 2px rgba(64,4,16,0.16), 0 8px 16px -10px rgba(64,4,16,0.28); }
+  .shadow-elevated { box-shadow: 0 2px 4px rgba(64,4,16,0.2), 0 18px 36px -14px rgba(64,4,16,0.42), 0 30px 60px -28px rgba(128,96,84,0.3); }
+  .shadow-floating { box-shadow: 0 4px 8px rgba(64,4,16,0.22), 0 24px 48px -16px rgba(64,4,16,0.45); }
+
+  /* hairline double-rule divider, matches print menu dividers */
+  .hairline-double {
+    height: 5px;
+    background-image: linear-gradient(to bottom, currentColor 1px, transparent 1px, transparent 4px, currentColor 4px, currentColor 5px);
+    opacity: 0.55;
+  }
+
+  /* dotted divider between menu items */
+  .dotted-rule {
+    border-bottom: 1.5px dotted currentColor;
+    opacity: 0.35;
+  }
+
+  /* interactive states */
+  .btn-fill { transition: transform 0.45s var(--ease-spring), box-shadow 0.45s var(--ease-soft), background-color 0.3s var(--ease-soft); }
+  .btn-fill:hover { transform: translateY(-2px) scale(1.015); }
+  .btn-fill:active { transform: translateY(0) scale(0.98); }
+  .btn-fill:focus-visible { outline: 2px solid #D4AC64; outline-offset: 3px; }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.4s var(--ease-soft), color 0.3s var(--ease-soft);
+  }
+  .link-underline:hover, .link-underline:focus-visible { background-size: 100% 1px; }
+
+  .social-circle { transition: transform 0.4s var(--ease-spring), background-color 0.3s var(--ease-soft); }
+  .social-circle:hover { transform: translateY(-3px); background-color: #ECE0D0; }
+  .social-circle:hover svg { stroke: #400410; }
+  .social-circle svg { transition: stroke 0.3s var(--ease-soft); }
+
+  .link-static {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: opacity 0.3s var(--ease-soft), color 0.3s var(--ease-soft);
+  }
+  .link-static:hover, .link-static:focus-visible { opacity: 0.7; }
+
+  /* nav monogram crop, taken from the official logo file's circular mark */
+  .mark-crop {
+    background-image: url('brand_assets/logo/melange-logo-on-maroon.jpg');
+    background-size: 320% auto;
+    background-position: 50% 22%;
+  }
+
+  /* hero plaque crop, taken from the official logo file's wordmark */
+  .plaque-crop {
+    background-image: url('brand_assets/logo/melange-logo-on-maroon.jpg');
+    background-size: 150% auto;
+    background-position: 50% 64%;
+  }
+
+  /* footer logo, full lockup, background matches the jpg's own maroon field */
+  .logo-full {
+    background-image: url('brand_assets/logo/melange-logo-on-maroon.jpg');
+    background-size: cover;
+    background-position: center;
+  }
+
+  .hero-photo {
+    background-image: url('brand_assets/photos/DSC_2168.jpg');
+    background-size: cover;
+    background-position: 50% 60%;
+  }
+  .hero-overlay {
+    background: linear-gradient(
+      to bottom,
+      rgba(64,4,16,0.78) 0%,
+      rgba(64,4,16,0.55) 38%,
+      rgba(64,4,16,0.7) 72%,
+      rgba(64,4,16,0.93) 100%
+    );
+  }
+
+  .private-photo {
+    background-image: url('brand_assets/photos/DSC_2083.jpg');
+    background-size: cover;
+    background-position: 50% 38%;
+  }
+  .private-overlay {
+    background: linear-gradient(
+      105deg,
+      rgba(64,4,16,0.95) 0%,
+      rgba(64,4,16,0.86) 40%,
+      rgba(64,4,16,0.55) 75%,
+      rgba(64,4,16,0.3) 100%
+    );
+  }
+
+  .bob { animation: bob 2.4s ease-in-out infinite; }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-rise { animation: rise 1s var(--ease-soft) both; }
+
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.9s var(--ease-soft), transform 0.9s var(--ease-soft); }
+  .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    * { animation: none !important; }
+  }
+
+  /* mobile nav panel */
+  #mobile-panel { transition: opacity 0.4s var(--ease-soft), transform 0.4s var(--ease-soft); }
+  #mobile-panel.closed { opacity: 0; transform: translateY(-10px); pointer-events: none; }
+  #mobile-panel.open { opacity: 1; transform: translateY(0); pointer-events: auto; }
+
+  .burger-line { transition: transform 0.35s var(--ease-spring), opacity 0.3s var(--ease-soft); }
+  .burger-open .burger-line-1 { transform: translateY(6px) rotate(45deg); }
+  .burger-open .burger-line-2 { opacity: 0; }
+  .burger-open .burger-line-3 { transform: translateY(-6px) rotate(-45deg); }
+
+  .mobile-link { transition: color 0.3s var(--ease-soft), transform 0.3s var(--ease-spring); transform-origin: left; }
+  .mobile-link:hover { color: #D4AC64; transform: translateX(4px); }
+
+  /* menu card lift */
+  .menu-card { transition: transform 0.5s var(--ease-soft), box-shadow 0.5s var(--ease-soft); }
+  .menu-card:hover { transform: translateY(-6px); }
+
+  .gallery-img { transition: transform 0.6s var(--ease-soft); }
+  .gallery-frame:hover .gallery-img { transform: scale(1.06); }
+
+  /* lightbox */
+  #lightbox { transition: opacity 0.35s var(--ease-soft); }
+  #lightbox.closed { opacity: 0; pointer-events: none; }
+  #lightbox.open { opacity: 1; pointer-events: auto; }
+  #lightbox img { transition: transform 0.35s var(--ease-spring); }
+  #lightbox.closed img { transform: scale(0.96); }
+</style>
+</head>
+
+<body class="text-maroon antialiased">
+
+<!-- ===================== NAV ===================== -->
+<header class="fixed top-0 inset-x-0 z-50 bg-maroon px-5 sm:px-10 h-[76px] flex items-center shadow-surface">
+  <div class="max-w-7xl mx-auto w-full flex items-center justify-between">
+    <a href="#top" aria-label="Mélange — 回到首頁" class="flex items-center gap-3 group">
+      <span class="mark-crop block h-10 w-10 rounded-full ring-1 ring-cream/40 group-hover:ring-gold/70 transition-all duration-300"></span>
+      <span class="font-sans text-cream text-[0.95rem] tracked-sm hidden sm:inline">Mélange Bar à Vin</span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-10 font-sans text-[0.78rem] tracked uppercase text-cream">
+      <a href="#about" class="link-underline">About <span class="opacity-60">關於</span></a>
+      <a href="#menu" class="link-underline">Menu <span class="opacity-60">菜單</span></a>
+      <a href="#private" class="link-underline">Private Events <span class="opacity-60">包場</span></a>
+      <a href="https://inline.app/booking/melangebar/-OacJJzoPVdeHEqP2xyU" target="_blank" rel="noopener"
+         class="btn-fill inline-flex items-center rounded-full bg-cream px-6 py-2.5 text-maroon shadow-surface hover:bg-gold">
+        Reserve 訂位
+      </a>
+    </nav>
+
+    <button id="burger" aria-label="開啟選單" aria-expanded="false"
+            class="md:hidden flex items-center gap-3 text-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold rounded-sm">
+      <span class="font-sans text-sm tracked uppercase">Menu</span>
+      <span class="flex flex-col items-center justify-center gap-[5px] h-5 w-6">
+        <span class="burger-line burger-line-1 block h-[1.5px] w-6 bg-cream"></span>
+        <span class="burger-line burger-line-2 block h-[1.5px] w-6 bg-cream"></span>
+        <span class="burger-line burger-line-3 block h-[1.5px] w-6 bg-cream"></span>
+      </span>
+    </button>
+  </div>
+
+  <!-- mobile panel -->
+  <div id="mobile-panel" class="closed absolute top-full inset-x-0 mx-4 mt-3 rounded-2xl bg-maroon/97 backdrop-blur-md shadow-elevated">
+    <nav class="flex flex-col p-7 gap-6 font-zhserif text-xl text-cream">
+      <a href="#top" class="mobile-link">首頁 <span class="text-sm opacity-60 font-sans tracked-sm">Home</span></a>
+      <a href="#about" class="mobile-link">關於 <span class="text-sm opacity-60 font-sans tracked-sm">About</span></a>
+      <a href="#menu" class="mobile-link">菜單 <span class="text-sm opacity-60 font-sans tracked-sm">Menu</span></a>
+      <a href="#private" class="mobile-link">包場 <span class="text-sm opacity-60 font-sans tracked-sm">Private Events</span></a>
+      <a href="#info" class="mobile-link">訂位資訊 <span class="text-sm opacity-60 font-sans tracked-sm">Info</span></a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section id="top" class="relative isolate min-h-screen flex flex-col">
+  <div class="hero-photo absolute inset-0 -z-20"></div>
+  <div class="hero-overlay absolute inset-0 -z-10"></div>
+
+  <div class="flex-1 flex flex-col items-center justify-center px-6 pt-[76px] text-center">
+    <p class="hero-rise font-sans text-[0.72rem] sm:text-[0.78rem] tracked uppercase text-cream/85" style="animation-delay:.05s">
+      Taipei · 北平東路 · Bar à Vin
+    </p>
+
+    <p class="hero-rise mt-9 font-serif italic text-cream/90 text-lg sm:text-xl max-w-md" style="animation-delay:.3s">
+      深夜裡，一杯酒與一些小菜的角落。
+      <br class="hidden sm:block" />
+      <span class="text-cream/65 text-base">A quiet corner for wine and small plates, after dark.</span>
+    </p>
+
+    <a href="https://inline.app/booking/melangebar/-OacJJzoPVdeHEqP2xyU" target="_blank" rel="noopener"
+       class="hero-rise btn-fill mt-10 inline-flex items-center justify-center rounded-full bg-cream px-9 py-3.5 font-sans text-sm tracked uppercase text-maroon shadow-floating hover:bg-gold"
+       style="animation-delay:.42s">
+      訂位 Reserve a Table
+    </a>
+  </div>
+
+  <a href="#about" aria-label="向下捲動" class="relative z-10 pb-10 flex flex-col items-center gap-3 text-cream/80 group mx-auto">
+    <span class="font-sans text-[0.68rem] tracked uppercase">Scroll</span>
+    <span class="bob">
+      <svg width="18" height="24" viewBox="0 0 20 28" fill="none"><path d="M10 1v22M1 16l9 9 9-9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+  </a>
+</section>
+
+<!-- ===================== ABOUT / AMBIANCE ===================== -->
+<section id="about" class="relative bg-blush px-6 sm:px-10 py-24 sm:py-32 overflow-hidden">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-14 md:gap-20 items-center">
+
+    <div class="reveal relative order-2 md:order-1">
+      <div class="gallery-frame rounded-sm overflow-hidden shadow-elevated aspect-[4/5]">
+        <img src="brand_assets/photos/DSC_2074%20(1).jpg" alt="Mélange 吧檯與酒架"
+             class="gallery-img h-full w-full object-cover" loading="lazy" />
+      </div>
+      <div class="gallery-frame hidden sm:block absolute -bottom-10 -right-8 w-[58%] rounded-sm overflow-hidden shadow-floating ring-4 ring-blush aspect-[4/3]">
+        <img src="brand_assets/photos/DSC_2161%20(1).jpg" alt="Mélange 包廂吧台一角"
+             class="gallery-img h-full w-full object-cover" loading="lazy" />
+      </div>
+    </div>
+
+    <div class="reveal order-1 md:order-2">
+      <p class="font-sans text-[0.72rem] tracked uppercase text-brown">Ambiance <span class="opacity-70">氛圍</span></p>
+      <h2 class="font-display text-maroon text-[3.4rem] sm:text-[4.2rem] leading-[0.95] mt-3">Ambiance</h2>
+      <div class="hairline-double w-20 text-maroon mt-6 mb-8"></div>
+
+      <p class="font-zhserif text-maroon text-[1.05rem] leading-[1.9]">
+        黑色檯面、酒紅絲絨簾幕與低垂的燈光，交織出 Mélange 的夜晚。
+        我們把法式小酒館的隨性，揀進北平東路的轉角——
+        一杯自然酒、幾道下酒菜，足夠讓一個晚上慢下來。
+      </p>
+      <p class="font-serif italic text-maroon/70 text-base leading-[1.8] mt-5">
+        Dark wood, wine-red velvet, and low light — Mélange brings the
+        unhurried rhythm of a French bar à vin to a quiet corner of Taipei.
+      </p>
+
+      <svg class="mt-9 text-maroon/70" width="46" height="30" viewBox="0 0 46 30" fill="none" stroke="currentColor" stroke-width="1.1">
+        <path d="M9 3v9a6 6 0 0 0 12 0V3M15 18v9M10 27h10" stroke-linecap="round"/>
+        <path d="M30 27V8c0-3 2.5-5 7-5s7 2 7 5-2.5 5-7 5" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MENU ===================== -->
+<section id="menu" class="relative bg-cream px-6 sm:px-10 py-24 sm:py-32">
+  <div class="max-w-6xl mx-auto">
+    <div class="reveal text-center max-w-xl mx-auto">
+      <p class="font-sans text-[0.72rem] tracked uppercase text-brown">Menu <span class="opacity-70">菜單</span></p>
+      <h2 class="font-display text-maroon text-[3.4rem] sm:text-[4.2rem] leading-[0.95] mt-3">Menu</h2>
+      <div class="hairline-double w-20 text-maroon mt-6 mb-8 mx-auto"></div>
+      <p class="font-zhserif text-maroon/85 leading-[1.9]">
+        三本菜單，盛著我們從產地到酒杯的選擇。
+        <span class="block font-serif italic text-maroon/60 text-[0.95rem] mt-1">From the kitchen, the bar, and the cellar.</span>
+      </p>
+    </div>
+
+    <div class="mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <!-- Lunch & Dinner -->
+      <article class="menu-card reveal bg-blush rounded-sm shadow-surface p-8 flex flex-col" style="transition-delay:.05s">
+        <svg class="text-maroon/70" width="34" height="28" viewBox="0 0 34 28" fill="none" stroke="currentColor" stroke-width="1.1">
+          <path d="M5 1v10a3.5 3.5 0 0 0 7 0V1M8.5 11v16M2 27h13" stroke-linecap="round"/>
+          <path d="M22 27V14c0-4.5 2.5-7 6-7s6 2.5 6 7-2.5 7-6 7" stroke-linecap="round"/>
+        </svg>
+        <p class="font-sans text-[0.68rem] tracked uppercase text-brown mt-5">午・晚餐</p>
+        <h3 class="font-display text-maroon text-[2.5rem] leading-none mt-1">Lunch &amp; Dinner</h3>
+
+        <span class="inline-flex self-start items-center rounded-full bg-brown text-cream text-[0.68rem] tracked-sm uppercase px-3 py-1 mt-5">
+          11:00–14:00 · 18:00–21:00
+        </span>
+
+        <ul class="mt-6 space-y-3 font-zhserif text-[0.95rem] text-maroon flex-1">
+          <li class="dotted-rule flex justify-between gap-3 pb-2"><span>季節溫野菜沙拉</span><span class="whitespace-nowrap opacity-70">NT$400</span></li>
+          <li class="dotted-rule flex justify-between gap-3 pb-2"><span>炭烤透抽佐桂醬美乃滋</span><span class="whitespace-nowrap opacity-70">NT$450</span></li>
+          <li class="flex justify-between gap-3"><span>西班牙炒海鮮</span><span class="whitespace-nowrap opacity-70">NT$600</span></li>
+        </ul>
+
+        <button type="button"
+                data-gallery='["brand_assets/Menu/Melange_260413菜單(午晚餐)-01_0.jpg","brand_assets/Menu/Melange_260413菜單(午晚餐)-02_0.jpg","brand_assets/Menu/Melange_260413菜單(午晚餐)-03_0.jpg"]'
+                class="btn-fill mt-8 inline-flex items-center justify-center rounded-full border border-maroon/30 px-6 py-2.5 font-sans text-[0.72rem] tracked uppercase text-maroon hover:bg-maroon hover:text-cream">
+          查看完整菜單 View Full Menu
+        </button>
+      </article>
+
+      <!-- Beverages -->
+      <article class="menu-card reveal bg-blush rounded-sm shadow-surface p-8 flex flex-col" style="transition-delay:.15s">
+        <svg class="text-maroon/70" width="30" height="28" viewBox="0 0 30 28" fill="none" stroke="currentColor" stroke-width="1.1">
+          <path d="M5 1h20l-2.5 15a3 3 0 0 1-3 2.5h-9a3 3 0 0 1-3-2.5L5 1Z" stroke-linejoin="round"/>
+          <path d="M15 18.5V27M9 27h12" stroke-linecap="round"/>
+        </svg>
+        <p class="font-sans text-[0.68rem] tracked uppercase text-brown mt-5">無酒精飲品</p>
+        <h3 class="font-display text-maroon text-[2.5rem] leading-none mt-1">Beverages</h3>
+
+        <span class="inline-flex self-start items-center rounded-full bg-brown text-cream text-[0.68rem] tracked-sm uppercase px-3 py-1 mt-5">
+          Sober Happy Hour 14:00–17:00
+        </span>
+
+        <ul class="mt-6 space-y-3 font-zhserif text-[0.95rem] text-maroon flex-1">
+          <li class="dotted-rule flex justify-between gap-3 pb-2"><span>抹茶拿鐵</span><span class="whitespace-nowrap opacity-70">NT$130</span></li>
+          <li class="dotted-rule flex justify-between gap-3 pb-2"><span>越式煉乳咖啡</span><span class="whitespace-nowrap opacity-70">NT$130</span></li>
+          <li class="flex justify-between gap-3"><span>法芙娜熱可可</span><span class="whitespace-nowrap opacity-70">NT$150</span></li>
+        </ul>
+
+        <button type="button"
+                data-gallery='["brand_assets/Menu/IMG_3693.JPG","brand_assets/Menu/IMG_3695.JPG","brand_assets/Menu/IMG_3694.JPG"]'
+                class="btn-fill mt-8 inline-flex items-center justify-center rounded-full border border-maroon/30 px-6 py-2.5 font-sans text-[0.72rem] tracked uppercase text-maroon hover:bg-maroon hover:text-cream">
+          查看完整菜單 View Full Menu
+        </button>
+      </article>
+
+      <!-- Wine List -->
+      <article class="menu-card reveal bg-blush rounded-sm shadow-surface p-8 flex flex-col" style="transition-delay:.25s">
+        <svg class="text-maroon/70" width="26" height="30" viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="1.1">
+          <path d="M8 1h10l1 9a6 6 0 0 1-12 0L8 1Z" stroke-linejoin="round"/>
+          <path d="M13 16v13M7 29h12" stroke-linecap="round"/>
+        </svg>
+        <p class="font-sans text-[0.68rem] tracked uppercase text-brown mt-5">季節酒單</p>
+        <h3 class="font-display text-maroon text-[2.5rem] leading-none mt-1">Seasonal<br/>Wine List</h3>
+
+        <span class="inline-flex self-start items-center rounded-full bg-brown text-cream text-[0.68rem] tracked-sm uppercase px-3 py-1 mt-5">
+          當季精選 Seasonal Selections
+        </span>
+
+        <ul class="mt-6 space-y-3 font-zhserif text-[0.95rem] text-maroon flex-1">
+          <li class="dotted-rule flex justify-between gap-3 pb-2"><span>晨霧初敗</span><span class="whitespace-nowrap opacity-70">NT$900 / 瓶</span></li>
+          <li class="dotted-rule flex justify-between gap-3 pb-2"><span>落葉餘音</span><span class="whitespace-nowrap opacity-70">NT$850 / 瓶</span></li>
+          <li class="flex justify-between gap-3"><span>靜夜低語</span><span class="whitespace-nowrap opacity-70">NT$980 / 瓶</span></li>
+        </ul>
+
+        <button type="button"
+                data-gallery='["brand_assets/Menu/Melange_260415菜單(季節酒單)_0.jpg","brand_assets/Menu/IMG_3696.JPG","brand_assets/Menu/IMG_3697.JPG","brand_assets/Menu/IMG_3698.JPG"]'
+                class="btn-fill mt-8 inline-flex items-center justify-center rounded-full border border-maroon/30 px-6 py-2.5 font-sans text-[0.72rem] tracked uppercase text-maroon hover:bg-maroon hover:text-cream">
+          查看完整酒單 View Full List
+        </button>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRIVATE EVENTS ===================== -->
+<section id="private" class="relative isolate min-h-[90vh] flex items-center px-6 sm:px-10 py-24 overflow-hidden">
+  <div class="private-photo absolute inset-0 -z-20"></div>
+  <div class="private-overlay absolute inset-0 -z-10"></div>
+
+  <div class="reveal max-w-6xl mx-auto w-full">
+    <div class="max-w-lg">
+      <p class="font-sans text-[0.72rem] tracked uppercase text-gold">Private Events <span class="text-cream/70">包場</span></p>
+      <h2 class="font-display text-cream text-[3.4rem] sm:text-[4.5rem] leading-[0.95] mt-3">Private Events</h2>
+      <div class="hairline-double w-20 text-cream mt-6 mb-8"></div>
+
+      <p class="font-zhserif text-cream text-[1.05rem] leading-[1.9]">
+        酒紅絲絨簾幕後，是專屬於你與賓客的角落。
+        無論是生日慶生、公司聚會，或一場安靜的品酒會，
+        我們都能為你客製餐酒搭配與場地佈置。
+      </p>
+      <p class="font-serif italic text-cream/70 text-base leading-[1.8] mt-5">
+        Behind the velvet curtain, a room of your own — menu and wine pairing
+        tailored to the occasion.
+      </p>
+
+      <a href="https://forms.gle/kLQ4ttozmuxP82hw5" target="_blank" rel="noopener"
+         class="btn-fill mt-10 inline-flex items-center justify-center rounded-full bg-cream px-9 py-3.5 font-sans text-sm tracked uppercase text-maroon shadow-floating hover:bg-gold">
+        包場洽詢 Inquire for Private Events
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HOURS & RESERVATION ===================== -->
+<section id="info" class="relative bg-blush px-6 sm:px-10 py-24 sm:py-32">
+  <div class="max-w-4xl mx-auto grid sm:grid-cols-[1fr_auto_1fr] gap-14 sm:gap-10 items-start">
+
+    <div class="reveal sm:text-right">
+      <p class="font-sans text-[0.72rem] tracked uppercase text-brown">Reservation</p>
+      <h2 class="font-zhserif text-maroon text-3xl mt-2">訂位</h2>
+      <p class="font-serif italic text-maroon/60 mt-1">Book a table</p>
+      <a href="https://inline.app/booking/melangebar/-OacJJzoPVdeHEqP2xyU" target="_blank" rel="noopener"
+         class="btn-fill mt-7 inline-flex items-center justify-center rounded-full bg-maroon px-8 py-3.5 font-sans text-sm tracked uppercase text-cream shadow-surface hover:bg-bronze">
+        立即訂位 Reserve
+      </a>
+    </div>
+
+    <div class="hidden sm:block w-px bg-maroon/15 self-stretch"></div>
+
+    <div class="reveal">
+      <p class="font-sans text-[0.72rem] tracked uppercase text-brown">Opening Hours</p>
+      <h2 class="font-zhserif text-maroon text-3xl mt-2">營業時間</h2>
+
+      <ul class="mt-6 space-y-4 font-zhserif text-maroon">
+        <li class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 dotted-rule pb-3">
+          <span>早餐 <span class="font-serif italic text-maroon/55 text-sm">Breakfast</span></span>
+          <span class="flex items-center gap-2 whitespace-nowrap">
+            07:00–10:00
+            <span class="rounded-full bg-brown text-cream text-[0.62rem] tracked-sm uppercase px-2.5 py-0.5">Hotel Guest Only</span>
+          </span>
+        </li>
+        <li class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 dotted-rule pb-3">
+          <span>午餐 <span class="font-serif italic text-maroon/55 text-sm">Lunch</span></span>
+          <span class="flex items-center gap-2 whitespace-nowrap">
+            11:00–14:00
+            <span class="rounded-full bg-brown text-cream text-[0.62rem] tracked-sm uppercase px-2.5 py-0.5">Reserved Only</span>
+          </span>
+        </li>
+        <li class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 dotted-rule pb-3">
+          <span>下午茶 <span class="font-serif italic text-maroon/55 text-sm">Afternoon Tea</span></span>
+          <span class="flex items-center gap-2 whitespace-nowrap">
+            14:00–18:00
+            <span class="rounded-full bg-brown text-cream text-[0.62rem] tracked-sm uppercase px-2.5 py-0.5">Reserved Only</span>
+          </span>
+        </li>
+        <li class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 dotted-rule pb-3">
+          <span>晚間 <span class="font-serif italic text-maroon/55 text-sm">Bistro Bar à Vin</span></span>
+          <span class="whitespace-nowrap">18:00–01:00</span>
+        </li>
+        <li class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+          <span>最後點餐 <span class="font-serif italic text-maroon/55 text-sm">Last Order</span></span>
+          <span class="whitespace-nowrap">23:00</span>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="relative bg-maroon text-cream px-6 sm:px-10 pt-20 pb-12">
+  <div class="max-w-md mx-auto text-center reveal">
+
+    <div class="logo-full mx-auto h-[92px] w-[92px] rounded-sm"></div>
+
+    <a href="https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8C%97%E5%B8%82%E4%B8%AD%E6%AD%A3%E5%8D%80%E5%8C%97%E5%B9%B3%E6%9D%B1%E8%B7%AF12%E8%99%9F" target="_blank" rel="noopener"
+       class="link-static block mt-9 font-zhserif text-[1.05rem]">
+      台北市中正區北平東路12號
+    </a>
+
+    <div class="h-px bg-cream/15 my-9"></div>
+
+    <h2 class="font-sans font-medium text-sm tracked uppercase">
+      <a href="https://www.instagram.com/melangebaravin/" target="_blank" rel="noopener"
+         class="text-cream no-underline" style="text-decoration:none">Follow Us · 追蹤我們</a>
+    </h2>
+    <div class="flex items-center justify-center gap-3 mt-5">
+      <a href="https://www.instagram.com/melangebaravin/" target="_blank" rel="noopener" aria-label="Instagram"
+         class="social-circle h-10 w-10 rounded-full bg-cream/10 flex items-center justify-center">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ECE0D0" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r="0.9" fill="#ECE0D0" stroke="none"/></svg>
+      </a>
+    </div>
+    <p class="font-sans text-xs tracked-sm text-cream/50 mt-3">@melangebaravin</p>
+
+    <p class="font-sans text-xs text-cream/40 mt-12">© 2026 Mélange Bar à Vin. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- ===================== LIGHTBOX ===================== -->
+<div id="lightbox" class="closed fixed inset-0 z-[100] flex items-center justify-center bg-maroon/92" style="padding: 56px 60px 48px">
+  <button id="lightbox-close" aria-label="關閉" class="absolute top-4 right-4 sm:top-6 sm:right-6 text-cream/70 hover:text-cream btn-fill z-10">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 5l14 14M19 5L5 19" stroke-linecap="round"/></svg>
+  </button>
+  <button id="lightbox-prev" aria-label="上一頁" class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 text-cream/60 hover:text-cream btn-fill z-10 hidden">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button id="lightbox-next" aria-label="下一頁" class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 text-cream/60 hover:text-cream btn-fill z-10 hidden">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <img id="lightbox-img" src="" alt="" class="max-h-full max-w-full object-contain rounded-sm shadow-floating" />
+  <div id="lightbox-counter" class="absolute bottom-4 left-1/2 -translate-x-1/2 font-sans text-xs tracked text-cream/50 hidden"></div>
+</div>
+
+<script>
+  // mobile menu toggle
+  const burger = document.getElementById('burger');
+  const panel = document.getElementById('mobile-panel');
+  burger.addEventListener('click', () => {
+    const isOpen = panel.classList.contains('open');
+    panel.classList.toggle('open', !isOpen);
+    panel.classList.toggle('closed', isOpen);
+    burger.classList.toggle('burger-open', !isOpen);
+    burger.setAttribute('aria-expanded', String(!isOpen));
+  });
+  panel.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+    panel.classList.remove('open');
+    panel.classList.add('closed');
+    burger.classList.remove('burger-open');
+    burger.setAttribute('aria-expanded', 'false');
+  }));
+
+  // scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+  // menu lightbox with gallery support
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxClose = document.getElementById('lightbox-close');
+  const lightboxPrev = document.getElementById('lightbox-prev');
+  const lightboxNext = document.getElementById('lightbox-next');
+  const lightboxCounter = document.getElementById('lightbox-counter');
+
+  let gallery = [];
+  let galleryIdx = 0;
+
+  function updateLightboxImage() {
+    lightboxImg.src = gallery[galleryIdx];
+    if (gallery.length > 1) {
+      lightboxCounter.textContent = (galleryIdx + 1) + ' / ' + gallery.length;
+      lightboxCounter.classList.remove('hidden');
+      lightboxPrev.classList.toggle('hidden', galleryIdx === 0);
+      lightboxNext.classList.toggle('hidden', galleryIdx === gallery.length - 1);
+    } else {
+      lightboxCounter.classList.add('hidden');
+      lightboxPrev.classList.add('hidden');
+      lightboxNext.classList.add('hidden');
+    }
+  }
+
+  function openLightbox(images) {
+    gallery = images;
+    galleryIdx = 0;
+    updateLightboxImage();
+    lightbox.classList.remove('closed');
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    lightbox.classList.add('closed');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('[data-gallery]').forEach((btn) => {
+    btn.addEventListener('click', () => openLightbox(JSON.parse(btn.dataset.gallery)));
+  });
+  lightboxPrev.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (galleryIdx > 0) { galleryIdx--; updateLightboxImage(); }
+  });
+  lightboxNext.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (galleryIdx < gallery.length - 1) { galleryIdx++; updateLightboxImage(); }
+  });
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft' && galleryIdx > 0) { galleryIdx--; updateLightboxImage(); }
+    if (e.key === 'ArrowRight' && galleryIdx < gallery.length - 1) { galleryIdx++; updateLightboxImage(); }
+  });
+</script>
+
+</body>
+</html>

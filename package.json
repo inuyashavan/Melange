@@ -1,0 +1,14 @@
+{
+  "name": "vs-frontend-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local dev server + Puppeteer screenshot workflow for frontend design tasks.",
+  "scripts": {
+    "serve": "node serve.mjs",
+    "screenshot": "node screenshot.mjs"
+  },
+  "dependencies": {
+    "puppeteer": "^24.16.0"
+  }
+}
